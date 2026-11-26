@@ -1,13 +1,22 @@
-class Oops {
-  init() {
-    fun f() {
-      print "not a method";
-    }
-
-    this.field = f;
+class Doughnut {
+  cook() {
+    print "Dunk in the fryer.";
+    this.finish("sprinkles");
   }
 
+  finish(ingredient) {
+    print "Finish with " + ingredient;
+  }
 }
 
-var oops = Oops();
-oops.field();
+class Cruller < Doughnut {
+  finish(ingredient) {
+    // No sprinkles, always icing.
+    super.finish("icing");
+  }
+}
+
+var x = Cruller();
+
+x.cook();
+x.finish(10);
